@@ -16,3 +16,8 @@ multilingual-cipher-breaker/
 ├── data/           # public-domain language corpora (separate from test sets)
 ├── tests/          # pytest unit tests
 └── results/        # CSV measurements and accuracy charts
+
+## References
+
+- **Unicode Database:** [Unicode Database Python Library](https://docs.python.org/3/library/unicodedata.html) - Imported library `utils.py`
+- **License:** [GNU General Public License v3.0 (GNU Project)](https://gnu.org) - see `LICENSE` for details.
