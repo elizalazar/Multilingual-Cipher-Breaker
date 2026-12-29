@@ -20,4 +20,7 @@ multilingual-cipher-breaker/
 ## References
 
 - **Unicode Database:** [Unicode Database Python Library](https://docs.python.org/3/library/unicodedata.html) - Imported library `utils.py`
+- **Data Classes:** [Data Classes Python Library](https://docs.python.org/3/library/dataclasses.html) - Imported library `languages.py`
+- **pathlib:** [pathlib Python Library](https://docs.python.org/3/library/pathlib.html) - Imported library `languages.py`
+- **functools:** [functools Python Library](https://docs.python.org/3/library/functools.html) - Imported library `languages.py`
 - **License:** [GNU General Public License v3.0 (GNU Project)](https://gnu.org) - see `LICENSE` for details.
