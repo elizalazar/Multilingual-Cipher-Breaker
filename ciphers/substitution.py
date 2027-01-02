@@ -1,23 +1,53 @@
 """Monoalphabetic substitution cipher."""
 
-ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+import random
 
+from ciphers.caesar import ALPHABET
 
-def apply_key(text: str, key: str) -> str:
-    """Map letters in `text` through a 26-letter permutation `key`."""
-    raise NotImplementedError
+def random_key(alphabet: str = ALPHABET) -> str:
+    '''
+    Generate a random substitution key by shuffling 'alphabet'
+    '''
+    letters = list(alphabet)
+    random.shuffle(letters)
+    return "".join(letters)
 
+def invert_key(key: str, alphabet: str = ALPHABET) -> str:
+    '''
+    Return the inverse of 'key' so it can be used to reverse a substitution
+    '''
+    inverse = [""] * len(alphabet)
+    for i, char in enumerate(key):
+        pos = alphabet.index(char)
+        inverse[pos] = alphabet[i]
+    return "".join(inverse)
 
-def invert_key(key: str) -> str:
-    """Return the inverse 26-letter permutation for decryption."""
-    raise NotImplementedError
+def substitute(text: str, key: str, alphabet: str = ALPHABET) -> str:
+    '''
+    Replace each letter in 'text' with the corresponding letter in 'key', 
+    preserving letter case and leaving other characters unchanged.
+    '''
+    result: list[str] = []
+    for char in text:
+        if char in alphabet:
+            pos = alphabet.index(char)
+            result.append(key[pos])
+        elif char.lower() in alphabet:
+            pos = alphabet.index(char.lower())
+            result.append(key[pos].upper())
+        else:
+            result.append(char)
+    return "".join(result)
 
+def encrypt(text: str, key: str, alphabet: str = ALPHABET) -> str:
+    '''
+    Encrypt 'text' using the substitution 'key'
+    '''
+    return substitute(text, key, alphabet)
 
-def encrypt(text: str, key: str) -> str:
-    """Encrypt `text` using substitution permutation `key`."""
-    return apply_key(text, key)
-
-
-def decrypt(text: str, key: str) -> str:
-    """Decrypt `text` using encryption permutation `key`."""
-    return apply_key(text, invert_key(key))
+def decrypt(text: str, key: str, alphabet: str = ALPHABET) -> str:
+    '''
+    Decrypt 'text' by substituting with the inverse of 'key'
+    '''
+    inverted = invert_key(key)
+    return substitute(text, inverted, alphabet)
